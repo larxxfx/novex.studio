@@ -21,7 +21,8 @@ render, teknik QC ve yayın paketi. ChatGPT eleştirir ve doğrular (`inceleme_c
 metinler x 140–940, y < 1520 · konuşma fonun ≥ 12 dB üstünde · siyah/donuk kare yok. Kontrol: `python3 araclar/qc.py <video.mp4>`.
 
 ## Beceriler
-`.claude/skills/` altında YouTube paketleme ve analiz becerileri (`yt-package`, `yt-retention`, `yt-shorts`, `yt-viral`, `yt-script`, `yt-edit`) ile İngilizce metin düzeltme becerisi `humanizer` var. Kaynak ve lisanslar: `.claude/skills/KAYNAKLAR.md`. Bu beceriler hiçbir şey yayınlamaz; yayın kuralı aynen geçerlidir.
+`.claude/skills/` altında YouTube paketleme ve analiz becerileri (`yt-package`, `yt-retention`, `yt-shorts`, `yt-viral`, `yt-script`, `yt-edit`) ile İngilizce metin düzeltme becerisi `humanizer` var. Kaynak ve lisanslar: `.claude/skills/KAYNAKLAR.md`. Ayrıca `frontend-design`, `webapp-testing`, `claude-md-improver`, `/insecure-defaults:audit` ve pazarlama becerileri (`copywriting`, `social`, `product-marketing`, `offers`) var. Bu beceriler hiçbir şey yayınlamaz; yayın kuralı aynen geçerlidir.
+- Bu depodaki hazır beceriler sormadan kullanılır. İş bir beceriye uyuyorsa çağır, kullanıcıdan ayrıca izin isteme: arayüz için `frontend-design`, tarayıcıda kontrol için `webapp-testing`, CLAUDE.md bakımı için `claude-md-improver` ve `/revise-claude-md`, varsayılan ayar güvenliği için `/insecure-defaults:audit`, YouTube paketleme ve analiz için `yt-*`, İngilizce metin için `humanizer`, pazarlama metni için `copywriting`, `social`, `product-marketing`, `offers`. Bu, yukarıdaki onay kurallarını (birleştirme, canlıya alma, migration, yayın, ödeme) değiştirmez.
 
 ## Commit
 - Doğrudan `main`; küçük ve ayrık commit'ler; mesaj biçimi `[claude] <video veya alan>: <ne>`.
