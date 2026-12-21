@@ -20,6 +20,9 @@ render, teknik QC ve yayın paketi. ChatGPT eleştirir ve doğrular (`inceleme_c
 1080×1920 · 30 FPS · H.264 High · yuv420p · Rec.709 etiketli · AAC 48 kHz · −14 LUFS · true peak ≤ −1 dBTP ·
 metinler x 140–940, y < 1520 · konuşma fonun ≥ 12 dB üstünde · siyah/donuk kare yok. Kontrol: `python3 araclar/qc.py <video.mp4>`.
 
+## Beceriler
+`.claude/skills/` altında YouTube paketleme ve analiz becerileri (`yt-package`, `yt-retention`, `yt-shorts`, `yt-viral`, `yt-script`, `yt-edit`) ile İngilizce metin düzeltme becerisi `humanizer` var. Kaynak ve lisanslar: `.claude/skills/KAYNAKLAR.md`. Bu beceriler hiçbir şey yayınlamaz; yayın kuralı aynen geçerlidir.
+
 ## Commit
 - Doğrudan `main`; küçük ve ayrık commit'ler; mesaj biçimi `[claude] <video veya alan>: <ne>`.
 - Her oturum sonunda `GUNLUK.md`'ye bir satır.
