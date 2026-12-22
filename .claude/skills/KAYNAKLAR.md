@@ -18,3 +18,15 @@ Notlar:
 - `humanizer` yalnızca İngilizce metin içindir: senaryo, başlık, açıklama.
 - `insecure-defaults` `.claude/settings.json` ile eklenti olarak yükleniyor; iPad bulut oturumunda yüklendiği henüz denenmedi. Çok sayıda paralel tarama yaptığı için yalnızca güvenlik ayarlarına dokunan işlerde çalıştırılır.
 - Pazarlama becerilerinin kaynak deposu ücretli araçlar da öneriyor; bunlar kullanılmadan önce Emir'e sorulur.
+
+## 22 Aralık 2026 eklemeleri (sosyal medya ve tarayıcı)
+
+| Beceri | Kaynak | Sürüm (commit) | Lisans |
+|---|---|---|---|
+| playwright-cli | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) `skills/playwright-cli` | `e21cc1f` (2026-12-21) | Apache-2.0, `LICENSE-playwright-cli` |
+| social-media-manager, social-media-analyzer | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) `marketing-skill/skills` | `40b19f3` (2026-12-03) | MIT, `LICENSE-claude-skills` |
+
+- `playwright-cli` tarayıcıyı komut satırından açar, sayfada gezer, tıklar, form doldurur, ekran görüntüsü ve sayfa videosu alır. Komut `@playwright/cli` npm paketinden gelir; oturumda yoksa `npx -y @playwright/cli@0.1.27 <komut>` ile çalıştırılır. Chromium kurulu olmayan oturumda çalışmaz; o zaman `webapp-testing` veya oturumun kendi tarayıcı araçları kullanılır. 22 Aralık'ta denenen bulut makinesinde komut kuruldu ve çalıştı, tarayıcı olmadığı için sayfa açılamadı.
+- `playwright-cli` ile bir hesaba giriş yapmadan, form göndermeden, paylaşım veya satın alma yapmadan önce Emir'e sorulur. Sosyal medya sitelerinde kazıma (toplu veri çekme) yapılmaz; rakamlar Emir'in verdiği dışa aktarımlardan veya vidIQ bağlantısından alınır.
+- `social-media-manager` içerik takvimi, platform stratejisi ve takipçi büyütme planı çıkarır; `social-media-analyzer` etkileşim oranı, erişim ve platform karşılaştırması yapar. İkisinin betikleri yalnızca Python standart kütüphanesini kullanır, ağa çıkmaz, hiçbir şey paylaşmaz.
+- Bu becerilerde başka bir düzenleme yapılmadı; güncellemek için aynı kaynaktan yeniden kopyalayın.
