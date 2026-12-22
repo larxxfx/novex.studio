@@ -30,3 +30,13 @@ Notlar:
 - `playwright-cli` ile bir hesaba giriş yapmadan, form göndermeden, paylaşım veya satın alma yapmadan önce Emir'e sorulur. Sosyal medya sitelerinde kazıma (toplu veri çekme) yapılmaz; rakamlar Emir'in verdiği dışa aktarımlardan veya vidIQ bağlantısından alınır.
 - `social-media-manager` içerik takvimi, platform stratejisi ve takipçi büyütme planı çıkarır; `social-media-analyzer` etkileşim oranı, erişim ve platform karşılaştırması yapar. İkisinin betikleri yalnızca Python standart kütüphanesini kullanır, ağa çıkmaz, hiçbir şey paylaşmaz.
 - Bu becerilerde başka bir düzenleme yapılmadı; güncellemek için aynı kaynaktan yeniden kopyalayın.
+
+## Cook (22 Aralık 2026, yalnızca elle çağrılır)
+
+| Beceri | Kaynak | Sürüm (commit) | Lisans |
+|---|---|---|---|
+| cook | [Leonxlnx/cook](https://github.com/Leonxlnx/cook) | `5e321f1` (2026-12-19) | MIT, `LICENSE-cook` |
+
+- Tek değişiklik: `SKILL.md` ön bilgisine `disable-model-invocation: true` eklendi; beceri yalnızca `/cook` yazınca çalışır, Claude kendiliğinden başlatmaz.
+- Referans görsellere karşı turlar halinde yapar, puanlar ve düzeltir; 10-40 saat çalışacak şekilde tasarlandı ve kullanım limitini hızlı harcar. `scripts/side-by-side.mjs` yalnızca yerel ffmpeg çalıştırır, ağa çıkmaz.
+- Becerinin "intake sonrası soru sorma" ve BRIEF içindeki yayın izni kuralları bu deponun onay kurallarını değiştirmez: yayın, birleştirme, canlıya alma, ödeme ve silme yine Emir'in onayıyla olur.

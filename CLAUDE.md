@@ -28,3 +28,5 @@ metinler x 140–940, y < 1520 · konuşma fonun ≥ 12 dB üstünde · siyah/do
 - Doğrudan `main`; küçük ve ayrık commit'ler; mesaj biçimi `[claude] <video veya alan>: <ne>`.
 - Her oturum sonunda `GUNLUK.md`'ye bir satır.
 - ChatGPT/Codex dalları (`chatgpt/...`) Claude tarafından birleştirilmez; Emir birleştirir.
+
+- `cook` yalnızca Emir `/cook` yazınca çalışır; sormadan kullanılan beceriler listesinde değildir. Uzun ve pahalı çalıştığı için kendiliğinden başlatma ya da önerme. Yayın, birleştirme ve canlıya alma için onay kuralları Cook çalışırken de geçerli.
