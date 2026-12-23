@@ -30,3 +30,12 @@ metinler x 140–940, y < 1520 · konuşma fonun ≥ 12 dB üstünde · siyah/do
 - ChatGPT/Codex dalları (`chatgpt/...`) Claude tarafından birleştirilmez; Emir birleştirir.
 
 - `cook` yalnızca Emir `/cook` yazınca çalışır; sormadan kullanılan beceriler listesinde değildir. Uzun ve pahalı çalıştığı için kendiliğinden başlatma ya da önerme. Yayın, birleştirme ve canlıya alma için onay kuralları Cook çalışırken de geçerli.
+
+## Video araçları (23 Aralık 2026)
+Kaynak ve lisanslar `.claude/skills/KAYNAKLAR.md` dosyasında. Bunlar da temel setin parçası; iş uyuyorsa sormadan kullanılır (graphify ve caveman hariç, onlar yalnızca Emir yazınca çalışır).
+- Superpowers akışı: yeni özellik veya büyük değişiklikte `brainstorming` → `writing-plans` → `test-driven-development` → `executing-plans` → `requesting-code-review` → `verification-before-completion`; hata ayıklamada `systematic-debugging`. Küçük işte akış atlanır. `subagent-driven-development` iş gerçekten paralel bölünebiliyorsa kullanılır; alt ajan zorunlu değil. Bitmiş iş projenin kendi test veya kontrol komutuyla bir kez denetlenir.
+- `ponytail`: kod yazmadan önce aynı işi yapan kod projede var mı bak, varsa onu kullan; istenmeyen özellik, ayar ve soyutlama ekleme. `ponytail-review` gereksiz ve tekrar eden kodu bulmak için.
+- `graphify`: dosyalar arası bağımlılık grafiği. Yalnızca Emir `/graphify` yazınca çalışır, çünkü `graphifyy` Python paketini kurar ve büyük projede uzun sürer. `graphify-out/` klasörü varsa "X neye bağlı", "Y'yi kim çağırıyor" gibi sorularda önce oradaki `GRAPH_REPORT.md` ve `graph.json` kullanılır.
+- `caveman`: yalnızca Emir `/caveman` yazınca açılır, "stop caveman" ya da "normal mode" ile kapanır. Kapalıyken yanıtlar her zamanki gibi tam Türkçe cümlelerle yazılır.
+- Çalışma kuralları (Karpathy): önce düşün, varsayımı söyle, belirsizse sor; en basit çözümü seç; yalnızca işin gerektirdiği satırlara dokun, çevredeki kodu düzeltmeye kalkma; başarı ölçütünü baştan yaz ve test ya da kontrol komutuyla doğrula. Ayrıntı `andrej-karpathy-skills` eklentisinde (`.claude/settings.json`).
+- Bu araçlar onay kurallarını (birleştirme, canlıya alma, yayın, ödeme, silme) değiştirmez.
