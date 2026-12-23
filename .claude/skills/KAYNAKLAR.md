@@ -40,3 +40,20 @@ Notlar:
 - Tek değişiklik: `SKILL.md` ön bilgisine `disable-model-invocation: true` eklendi; beceri yalnızca `/cook` yazınca çalışır, Claude kendiliğinden başlatmaz.
 - Referans görsellere karşı turlar halinde yapar, puanlar ve düzeltir; 10-40 saat çalışacak şekilde tasarlandı ve kullanım limitini hızlı harcar. `scripts/side-by-side.mjs` yalnızca yerel ffmpeg çalıştırır, ağa çıkmaz.
 - Becerinin "intake sonrası soru sorma" ve BRIEF içindeki yayın izni kuralları bu deponun onay kurallarını değiştirmez: yayın, birleştirme, canlıya alma, ödeme ve silme yine Emir'in onayıyla olur.
+
+## 23 Aralık 2026 eklemeleri (video araçları)
+
+| Beceri | Kaynak | Sürüm (commit) | Lisans |
+|---|---|---|---|
+| brainstorming, writing-plans, executing-plans, subagent-driven-development, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review | [obra/superpowers](https://github.com/obra/superpowers) `skills/` | `522986d` (2026-12-22) | MIT, `LICENSE-superpowers` |
+| graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) `skills/graphify` | `2229fd5` (2026-12-20) | Apache-2.0 (eski katkılar MIT), `LICENSE-graphify` |
+| caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) `skills/caveman` | `95227c7` (2026-12-23) | Apache-2.0 (eski katkılar MIT), `LICENSE-caveman` |
+| ponytail, ponytail-review | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/` | `c018488` (2026-12-14) | MIT, `LICENSE-ponytail` |
+| andrej-karpathy-skills (eklenti, kopyalanmadı) | [larxxfx/andrej-karpathy-skills](https://github.com/larxxfx/andrej-karpathy-skills) (multica-ai kopyası) | `2c60614` sabit, `.claude/settings.json` | Kaynak depoda lisans yok; bu yüzden metni kopyalanmadı, eklenti olarak açıldı |
+
+- Yalnızca beceri dosyaları alındı. Bu araçların eklenti sürümlerindeki kancalar (her oturum, her istem veya her araç çağrısında çalışan komutlar), graphify'ın MCP sunucusu ve ponytail'ın görev tablosu ile webhook özelliği alınmadı.
+- Tek değişiklik: `graphify` ve `caveman` becerilerinin ön bilgisine `disable-model-invocation: true` eklendi; yalnızca `/graphify` ve `/caveman` ile çalışırlar. Diğer dosyalar değiştirilmedi.
+- `graphify` ilk çalışmada `graphifyy` Python paketini (PyPI, Python 3.11+) kurar. Kod grafiği tamamen yereldir ve ücretsizdir; belge, PDF ve görsel için oturumun modelini kullanır. Çıktı `graphify-out/` klasörüne yazılır. Çıktıdaki Graphify Cloud önerisi ücretlidir ve kullanılmaz.
+- `caveman` kapalıyken hiçbir etkisi yoktur; açıkken yanıtları kısaltır, kod ve hata metinlerini olduğu gibi bırakır.
+- Superpowers becerileri kancasız kopyalandı; eklentinin oturum başında büyük harfli uyarı metni yükleyen kancası alınmadı. Becerilerdeki `superpowers:<ad>` atıfları bu klasördeki `<ad>` becerisini gösterir; burada olmayanlar (ör. `finishing-a-development-branch`) atlanır. `brainstorming` ve `writing-plans` belgelerini `docs/superpowers/` altına yazar.
+- claude-mem kurulmadı: her araç çağrısında çalışan kancalar ve arka planda yerel bir sunucu ister, oturum özetleri için ek model kullanımı harcar; bulut oturumunda veritabanı oturumla silinir. Emir'in kararı bekleniyor.
